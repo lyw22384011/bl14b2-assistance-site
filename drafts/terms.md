@@ -9,7 +9,7 @@ The plugin provides reference-based BL14B2 guidance and scientific calculation a
 AI-generated explanations and calculated values can contain errors or be inappropriate for a particular experiment. Check input values, units, assumptions and applicability. The plugin does not operate hardware, approve experiments, or replace instructions and decisions from beamline staff.
 
 ## Information supplied by users
-Only supply information you are authorized to share with the AI platform and the JIN server. Review the published privacy notice before use. Do not include confidential research information or personal data that are unnecessary for a calculation.
+Only supply information you are authorized to share with the AI platform and the JIN server. Review the published privacy notice before use. Do not include confidential research information or personal data that are unnecessary for a calculation. The same applies to feedback sent from a conversation; check the text before agreeing to send it.
 
 ## Support
 Contact liu.yuwei@jasri.jp for questions or error reports.

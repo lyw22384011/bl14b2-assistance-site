@@ -8,6 +8,7 @@ BL14B2 Assistance + JIN helps SPring-8 BL14B2 users consult beamline reference m
 - Reference-grounded explanations of documented beamline capabilities and procedures.
 - XAFS absorption calculations for solid and solution samples.
 - Tabulated absorption-edge and fluorescence-line energies using xraylib.
+- Feedback from the conversation when the plugin cannot answer accurately; sent only after the user has seen the complete text and agreed.
 
 Calculations depend on the supplied inputs and model assumptions. The plugin does not operate beamline hardware or grant experimental approval. Confirm operational decisions with beamline staff.
 

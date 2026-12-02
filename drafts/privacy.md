@@ -20,6 +20,8 @@ JIN returns a feedback ID after GitHub accepts the message. The feedback handler
 ## Daily tool usage counts
 JIN counts completed tool calls by date in Japan, tool name and outcome (success, partial success or failure) to monitor service usage and reliability. The statistics exclude tool arguments, result contents, IP addresses, user IDs and conversation IDs. Questions answered entirely from the bundled documents do not reach this counter.
 
+From plugin version 0.1.30, the assistant can also report one count per substantive question, including document-only answers. It sends only the reference category (neither, introduction, operating procedures, or both) and whether it invoked a calculation, lookup or feedback tool. These optional reports are aggregated by Japan date in the same monthly issue. They contain no question text, sample data, user ID or conversation ID. To skip question reporting, include “turn off question counting” in your message, in any language. Reporting stays off in that chat until you ask to resume. The existing counts of business tool calls are independent.
+
 GitHub processes the daily totals as a monthly issue in the same private repository used for feedback. A random batch reference helps prevent double counting during retries. The publisher manually deletes each monthly statistics issue one year after the end of that month.
 
 ## Technical logs and hosting

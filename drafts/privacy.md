@@ -17,10 +17,12 @@ Feedback is stored as an issue in a private GitHub repository, so GitHub also pr
 
 JIN returns a feedback ID after GitHub accepts the message. The feedback handler keeps a message hash and submission times in memory to detect duplicates and limit repeated submissions. It does not write a success entry to the application log. If delivery fails, its error log records the error type and, when available, the response status code.
 
-## Daily tool usage counts
-JIN counts completed tool calls by date in Japan, tool name and outcome (success, partial success or failure) to monitor service usage and reliability. The statistics exclude tool arguments, result contents, IP addresses, user IDs and conversation IDs. Questions answered entirely from the bundled documents do not reach this counter.
+## Daily tool and reference counts
+JIN aggregates calculation, lookup and feedback calls by date in Japan, tool name and outcome (success, partial success or failure). For partial results and failures, it counts fixed reason categories such as missing inputs or unsupported lines. These statistics exclude raw errors, tool arguments, results, IP addresses, user IDs and conversation IDs.
 
-From plugin version 0.1.30, the assistant can also report one count per substantive question, including document-only answers. It sends only the reference category (neither, introduction, operating procedures, or both) and whether it invoked a calculation, lookup or feedback tool. These optional reports are aggregated by Japan date in the same monthly issue. They contain no question text, sample data, user ID or conversation ID. To skip question reporting, include “turn off question counting” in your message, in any language. Reporting stays off in that chat until you ask to resume. The existing counts of business tool calls are independent.
+From version 0.1.31, the assistant can report whether an answer used the Introduction, the operating procedures (SOP), or both. Reporting is skipped for answers that use neither guide. Version 0.1.30 may also report that neither guide was used and whether a JIN tool was called. JIN ignores the legacy tool-use flag on new reports. Earlier daily totals may still include that breakdown until their scheduled deletion.
+
+To stop reference reporting, say “turn off reference reporting” or “turn off question counting” in your language. You can include this request in your first message. Reporting stays off in that chat until you ask to resume. Tool call counts are collected independently.
 
 GitHub processes the daily totals as a monthly issue in the same private repository used for feedback. A random batch reference helps prevent double counting during retries. The publisher manually deletes each monthly statistics issue one year after the end of that month.
 
